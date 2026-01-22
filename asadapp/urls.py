@@ -1,0 +1,30 @@
+﻿from django.urls import path
+from . import views
+
+urlpatterns = [
+    path('', views.dashboard, name="dashboard"),
+    path('manage_doctors/', views.manage_doctors, name="manage_doctors"),
+    path('add_doctor/', views.add_doctor, name="add_doctor"),
+    path('edit_doctor/<int:id>/', views.edit_doctors, name="edit_doctors"),
+    path('delete_doctor/<int:id>/', views.delete_doctor, name='delete_doctor'),
+    path('manage_employees/', views.manage_employees, name="manage_employees"),
+    path('add_employee/', views.add_employee, name="add_employee"),
+    path('edit_employee/<int:id>/', views.edit_employee, name="edit_employee"),
+    path('delete_employee/<int:id>/', views.delete_employee, name='delete_employee'),
+    path('manage_clients/', views.manage_clients, name="manage_clients"),
+    path('add_client/', views.add_client, name="add_client"),
+    path('edit_client/<int:id>/', views.edit_client, name="edit_client"),
+    path('delete_client/<int:id>/', views.delete_client, name='delete_client'),
+    path('booking/', views.booking, name="booking"),
+    path('add_booking/', views.add_booking, name="add_booking"),
+    path('edit_booking/<int:id>/', views.edit_booking, name="edit_booking"),
+    path('delete_booking/<int:id>/', views.delete_booking, name='delete_booking'),
+    path('manage_departments/', views.manage_departments, name="manage_departments"),
+    path('add_department/', views.add_department, name="add_department"),
+    path('edit_department/<int:id>/', views.edit_department, name='edit_department'),
+    path('delete_department/<int:id>/', views.delete_department, name='delete_department'),
+    path('contact/', views.contact, name="contact"),
+    path('login/', views.login, name="login"),
+    path('signup/', views.signup, name='signup'),
+    path('logout/', views.logout_user, name='logout'),
+]

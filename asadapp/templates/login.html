@@ -1,0 +1,126 @@
+{% extends "main.html" %}
+{% block title %}تسجيل الدخول{% endblock %}
+
+{% block content %}
+<style>
+    body {
+        padding-right: 0 !important;
+    }
+
+    .login-container {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        height: 100vh;
+        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    }
+
+    .login-box {
+        background: white;
+        padding: 40px;
+        border-radius: 10px;
+        box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
+        width: 100%;
+        max-width: 400px;
+        text-align: center;
+    }
+
+    .login-box h2 {
+        margin-bottom: 20px;
+        color: #333;
+    }
+
+    .login-box input {
+        width: 100%;
+        padding: 10px;
+        margin-bottom: 15px;
+        border: 1px solid #ddd;
+        border-radius: 5px;
+    }
+
+    .login-box button {
+        width: 100%;
+        padding: 10px;
+        background: #6366f1;
+        color: white;
+        border: none;
+        border-radius: 5px;
+        cursor: pointer;
+        font-size: 16px;
+        transition: 0.3s;
+    }
+
+    .login-box button:hover {
+        background: #4f46e5;
+    }
+
+    .form-group {
+        text-align: right;
+        margin-bottom: 15px;
+    }
+
+    .form-group label {
+        display: block;
+        margin-bottom: 5px;
+        color: #666;
+    }
+
+    .alert {
+        padding: 10px;
+        margin-bottom: 15px;
+        border-radius: 5px;
+        font-size: 14px;
+    }
+
+    .alert.error {
+        background: #fee2e2;
+        color: #b91c1c;
+    }
+
+    .alert.success {
+        background: #d1fae5;
+        color: #065f46;
+    }
+
+    .switch-link {
+        margin-top: 15px;
+        display: block;
+        font-size: 14px;
+        color: #666;
+    }
+
+    .switch-link a {
+        color: #6366f1;
+        font-weight: bold;
+    }
+</style>
+
+<div class="login-container">
+    <div class="login-box">
+        <h2>تسجيل الدخول</h2>
+
+        {% if messages %}
+        {% for message in messages %}
+        <div class="alert {{ message.tags }}">{{ message }}</div>
+        {% endfor %}
+        {% endif %}
+
+        <form method="POST">
+            {% csrf_token %}
+            <!-- Manually rendering for better control or using form.as_p -->
+            <div class="form-group">
+                <label>اسم المستخدم</label>
+                {{ form.username }}
+            </div>
+            <div class="form-group">
+                <label>كلمة المرور</label>
+                {{ form.password }}
+            </div>
+
+            <button type="submit">دخول</button>
+        </form>
+
+        <span class="switch-link">ليس لديك حساب؟ <a href="{% url 'signup' %}">إنشاء حساب جديد</a></span>
+    </div>
+</div>
+{% endblock %}

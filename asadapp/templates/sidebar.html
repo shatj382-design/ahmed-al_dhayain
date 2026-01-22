@@ -1,0 +1,82 @@
+<aside class="sidebar">
+  <div class="sidebar-brand">
+    <div class="logo-mark">A</div>
+    <span>أسعد و أحمد للاستشارات والخدمات</span>
+  </div>
+
+  <ul class="menu">
+    <li>
+      <a href="{% url 'dashboard' %}" class="{% if request.resolver_match.url_name == 'dashboard' %}active{% endif %}">
+        <i class="fas fa-home"></i> <span>الصفحة الرئيسية</span>
+      </a>
+    </li>
+
+    <!-- Doctors -->
+    <li class="has-submenu">
+      <a href="#" class="submenu-toggle">
+        <i class="fas fa-user-md"></i> <span>الأطباء</span> <i class="fas fa-chevron-down arrow"></i>
+      </a>
+      <ul class="submenu">
+        <li><a href="{% url 'manage_doctors' %}">إدارة الأطباء</a></li>
+        <li><a href="{% url 'add_doctor' %}">إضافة طبيب</a></li>
+      </ul>
+    </li>
+
+    <!-- Employees -->
+    <li class="has-submenu">
+      <a href="#" class="submenu-toggle">
+        <i class="fas fa-users-cog"></i> <span>الموظفين</span> <i class="fas fa-chevron-down arrow"></i>
+      </a>
+      <ul class="submenu">
+        <li><a href="{% url 'manage_employees' %}">إدارة الموظفين</a></li>
+        <li><a href="{% url 'add_employee' %}">إضافة موظف</a></li>
+      </ul>
+    </li>
+
+    <!-- Patients -->
+    <li class="has-submenu">
+      <a href="#" class="submenu-toggle">
+        <i class="fas fa-users"></i> <span>المرضى</span> <i class="fas fa-chevron-down arrow"></i>
+      </a>
+      <ul class="submenu">
+        <li><a href="{% url 'manage_clients' %}">إدارة المرضى</a></li>
+        <li><a href="{% url 'add_client' %}">إضافة مريض</a></li>
+      </ul>
+    </li>
+
+    <!-- Bookings -->
+    <li class="has-submenu">
+      <a href="#" class="submenu-toggle">
+        <i class="fas fa-calendar-check"></i> <span>الحجوزات</span> <i class="fas fa-chevron-down arrow"></i>
+      </a>
+      <ul class="submenu">
+        <li><a href="{% url 'booking' %}">إدارة الحجوزات</a></li>
+        <li><a href="{% url 'add_booking' %}">إضافة حجز</a></li>
+      </ul>
+    </li>
+
+    <!-- Departments -->
+    <li class="has-submenu">
+      <a href="#" class="submenu-toggle">
+        <i class="fas fa-building"></i> <span>الأقسام</span> <i class="fas fa-chevron-down arrow"></i>
+      </a>
+      <ul class="submenu">
+        <li><a href="{% url 'manage_departments' %}">إدارة الأقسام</a></li>
+        <li><a href="{% url 'add_department' %}">إضافة قسم</a></li>
+      </ul>
+    </li>
+
+    <!-- Contact -->
+    <li>
+      <a href="{% url 'contact' %}" class="{% if request.resolver_match.url_name == 'contact' %}active{% endif %}">
+        <i class="fas fa-phone"></i> <span>اتصل بنا</span>
+      </a>
+    </li>
+  </ul>
+
+  <div class="sidebar-footer">
+    <a href="{% url 'logout' %}" class="logout-link">
+      <i class="fas fa-sign-out-alt"></i> <span>تسجيل الخروج</span>
+    </a>
+  </div>
+</aside>

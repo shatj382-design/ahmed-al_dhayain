@@ -1,0 +1,55 @@
+﻿{% extends "main.html" %}
+{% block title %}إضافة مريض{% endblock %}
+{% block content %}
+<main class="dashboard-container">
+    <div class="form-card">
+        <div class="form-header">
+            <h2 class="form-title">إضافة مريض جديد</h2>
+        </div>
+
+        <form method="POST" action="">
+            {% csrf_token %}
+
+            <div class="form-grid">
+                <!-- Basic Info -->
+                <div class="form-group">
+                    <label class="form-label">اسم المريض</label>
+                    {{ form.name }}
+                    {% if form.name.errors %}<span class="error-text">{{ form.name.errors.0 }}</span>{% endif %}
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label">رقم الهاتف</label>
+                    {{ form.phone }}
+                    {% if form.phone.errors %}<span class="error-text">{{ form.phone.errors.0 }}</span>{% endif %}
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label">العمر</label>
+                    {{ form.age }}
+                </div>
+
+                <!-- Medical History -->
+                <div class="form-group">
+                    <label class="form-label">فصيلة الدم</label>
+                    {{ history_form.blood_type }}
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label">الحساسية</label>
+                    {{ history_form.allergies }}
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label">الأمراض المزمنة</label>
+                    {{ history_form.chronic_diseases }}
+                </div>
+            </div>
+
+            <div class="form-actions">
+                <button type="submit" class="btn-submit">حفظ المريض</button>
+            </div>
+        </form>
+    </div>
+</main>
+{% endblock %}

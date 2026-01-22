@@ -1,0 +1,63 @@
+{% extends "main.html" %}
+{% block title %}إضافة طبيب{% endblock %}
+{% block content %}
+<main class="dashboard-container">
+    <div class="form-card">
+        <div class="form-header">
+            <h2 class="form-title">إضافة طبيب جديد</h2>
+        </div>
+
+        <form method="POST" action="" enctype="multipart/form-data">
+            {% csrf_token %}
+
+            <div class="form-grid">
+                <!-- Name -->
+                <div class="form-group">
+                    <label class="form-label">اسم الطبيب</label>
+                    {{ form.name }}
+                    {% if form.name.errors %}<span class="error-text">{{ form.name.errors.0 }}</span>{% endif %}
+                </div>
+
+                <!-- Department -->
+                <div class="form-group">
+                    <label class="form-label">التخصص (القسم)</label>
+                    {{ form.department }}
+                </div>
+
+                <!-- Phone -->
+                <div class="form-group">
+                    <label class="form-label">رقم الهاتف</label>
+                    {{ form.phone }}
+                    {% if form.phone.errors %}<span class="error-text">{{ form.phone.errors.0 }}</span>{% endif %}
+                </div>
+
+                <!-- Image/Doc -->
+                <div class="form-group">
+                    <label class="form-label">الصورة</label>
+                    {{ form.doc }}
+                </div>
+
+                <!-- Services (Full Width) -->
+                <div class="form-group form-full-width">
+                    <label class="form-label">الخدمات المقدمة</label>
+                    <div class="services-container">
+                        {% for service in services %}
+                        <div class="service-item">
+                            <input type="checkbox" id="service_{{ service.id }}" name="services"
+                                value="{{ service.id }}">
+                            <label for="service_{{ service.id }}" style="cursor:pointer">{{ service.name }} ({{service.price }})</label>
+                        </div>
+                        {% empty %}
+                        <p style="color:#64748b; font-size:0.9rem;">لا توجد خدمات متاحة.</p>
+                        {% endfor %}
+                    </div>
+                </div>
+            </div>
+
+            <div class="form-actions">
+                <button type="submit" class="btn-submit">حفظ الطبيب</button>
+            </div>
+        </form>
+    </div>
+</main>
+{% endblock %}

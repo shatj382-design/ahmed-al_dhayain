@@ -1,0 +1,60 @@
+﻿{% extends "main.html" %}
+{% block title %}إضافة حجز{% endblock %}
+{% block content %}
+<main class="dashboard-container">
+    <div class="form-card">
+        <div class="form-header">
+            <h2 class="form-title">إضافة حجز جديد</h2>
+        </div>
+
+        <form method="POST" action="">
+            {% csrf_token %}
+
+            <div class="form-grid">
+                <!-- Client -->
+                <div class="form-group">
+                    <label class="form-label">المريض</label>
+                    {{ form.client }}
+                </div>
+
+                <!-- Doctor -->
+                <div class="form-group">
+                    <label class="form-label">الطبيب</label>
+                    {{ form.doctor }}
+                </div>
+
+                <!-- Employee (Staff) -->
+                <div class="form-group">
+                    <label class="form-label">الموظف (اختياري)</label>
+                    {{ form.employee }}
+                </div>
+
+                <!-- Date -->
+                <div class="form-group">
+                    <label class="form-label">التاريخ والوقت</label>
+                    {{ form.date }}
+                </div>
+
+                <!-- Services (Full Width) -->
+                <div class="form-group form-full-width">
+                    <label class="form-label">الخدمات المطلوبة</label>
+                    <div class="services-container">
+                        {% for service in services %}
+                        <div class="service-item">
+                            <input type="checkbox" id="service_{{ service.id }}" name="services" value="{{ service.id }}">
+                            <label for="service_{{ service.id }}" style="cursor:pointer">{{ service.name }} ({{service.price }})</label>
+                        </div>
+                        {% empty %}
+                        <p style="color:#64748b; font-size:0.9rem;">لا توجد خدمات متاحة.</p>
+                        {% endfor %}
+                    </div>
+                </div>
+            </div>
+
+            <div class="form-actions">
+                <button type="submit" class="btn-submit">حفظ الحجز</button>
+            </div>
+        </form>
+    </div>
+</main>
+{% endblock %}

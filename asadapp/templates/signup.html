@@ -1,0 +1,130 @@
+{% extends "main.html" %}
+{% block title %}إنشاء حساب جديد{% endblock %}
+
+{% block content %}
+<style>
+    body {
+        padding-right: 0 !important;
+    }
+
+    .login-container {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        min-height: 100vh;
+        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        padding: 20px;
+    }
+
+    .login-box {
+        background: white;
+        padding: 40px;
+        border-radius: 10px;
+        box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
+        width: 100%;
+        max-width: 450px;
+        text-align: center;
+    }
+
+    .login-box h2 {
+        margin-bottom: 20px;
+        color: #333;
+    }
+
+    .login-box input {
+        width: 100%;
+        padding: 10px;
+        margin-bottom: 15px;
+        border: 1px solid #ddd;
+        border-radius: 5px;
+    }
+
+    .login-box button {
+        width: 100%;
+        padding: 10px;
+        background: #6366f1;
+        color: white;
+        border: none;
+        border-radius: 5px;
+        cursor: pointer;
+        font-size: 16px;
+        transition: 0.3s;
+    }
+
+    .login-box button:hover {
+        background: #4f46e5;
+    }
+
+    .form-group {
+        text-align: right;
+        margin-bottom: 15px;
+    }
+
+    .form-group label {
+        display: block;
+        margin-bottom: 5px;
+        color: #666;
+    }
+
+    .alert {
+        padding: 10px;
+        margin-bottom: 15px;
+        border-radius: 5px;
+        font-size: 14px;
+    }
+
+    .helptext {
+        display: none;
+    }
+
+    /* Hide default django help text to keep it clean, or style it small */
+    ul.errorlist {
+        list-style: none;
+        color: red;
+        font-size: 12px;
+        text-align: right;
+        margin-bottom: 10px;
+    }
+
+    .switch-link {
+        margin-top: 15px;
+        display: block;
+        font-size: 14px;
+        color: #666;
+    }
+
+    .switch-link a {
+        color: #6366f1;
+        font-weight: bold;
+    }
+</style>
+
+<div class="login-container">
+    <div class="login-box">
+        <h2>إنشاء حساب جديد</h2>
+
+        {% if messages %}
+        {% for message in messages %}
+        <div class="alert {{ message.tags }}">{{ message }}</div>
+        {% endfor %}
+        {% endif %}
+
+        <form method="POST">
+            {% csrf_token %}
+            {% for field in form %}
+            <div class="form-group">
+                <label>{{ field.label }}</label>
+                {{ field }}
+                {% if field.errors %}
+                {{ field.errors }}
+                {% endif %}
+            </div>
+            {% endfor %}
+
+            <button type="submit">تسجيل</button>
+        </form>
+
+        <span class="switch-link">لديك حساب بالفعل؟ <a href="{% url 'login' %}">تسجيل الدخول</a></span>
+    </div>
+</div>
+{% endblock %}

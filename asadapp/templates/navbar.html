@@ -1,0 +1,85 @@
+<header class="site-header">
+  <div class="header-inner">
+
+    <button class="menu-toggle"><i class="fas fa-bars"></i></button>
+
+    <!-- Search Box (Optional) -->
+    <!-- <div class="search-box">
+          <input type="text" placeholder="بحث...">
+          <i class="fas fa-search search-icon"></i>
+      </div>
+     -->
+        
+    <div class="header-left">
+      <!-- This space pushes nav-right to the end if we use flex: space-between in parent -->
+    </div>
+
+    <div class="header-right" style="margin-right: auto;"> <!-- Push to left in RTL -->
+
+      <!-- Dark Mode Toggle -->
+      <button class="theme-toggle-btn" onclick="toggleDarkMode()" title="تبديل الوضع">
+        <i class="fas fa-moon" id="theme-icon"></i>
+      </button>
+
+      <!-- Notifications -->
+      <div class="dropdown">
+        <button class="dropdown-toggle notification-btn icon-btn">
+          <i class="fas fa-bell"></i> <span class="badge">3</span>
+        </button>
+
+        <div class="dropdown-menu">
+          <div class="dropdown-title">الإشعارات</div>
+          <a class="dropdown-link">تم إضافة حجز جديد</a>
+          <a class="dropdown-link">موعد استشارة المستفيدين</a>
+          <a class="dropdown-link">تحديث في الإعدادات</a>
+        </div>
+      </div>
+
+      <!-- User Profile -->
+      <div class="dropdown">
+        <button class="dropdown-toggle profile-btn">
+          <div class="avatar-circle"><i class="fas fa-user"></i></div>
+          <span>{{ user.username|default:"المستخدم" }}</span>
+        </button>
+
+        <div class="dropdown-menu">
+          <a class="dropdown-link">الملف الشخصي</a>
+          <a class="dropdown-link">الإعدادات</a>
+          <div style="border-top:1px solid #eee;"></div>
+          <a class="dropdown-link" href="{% url 'logout' %}" style="color:red;">تسجيل الخروج</a>
+        </div>
+      </div>
+
+    </div>
+
+  </div>
+</header>
+
+<script>
+  function toggleDarkMode() {
+    document.body.classList.toggle('dark-mode');
+    const icon = document.getElementById('theme-icon');
+
+    if (document.body.classList.contains('dark-mode')) {
+      icon.classList.remove('fa-moon');
+      icon.classList.add('fa-sun');
+      localStorage.setItem('darkMode', 'enabled');
+    } else {
+      icon.classList.remove('fa-sun');
+      icon.classList.add('fa-moon');
+      localStorage.setItem('darkMode', 'disabled');
+    }
+  }
+
+  // Check for saved dark mode preference
+  document.addEventListener('DOMContentLoaded', function () {
+    if (localStorage.getItem('darkMode') === 'enabled') {
+      document.body.classList.add('dark-mode');
+      const icon = document.getElementById('theme-icon');
+      if (icon) {
+        icon.classList.remove('fa-moon');
+        icon.classList.add('fa-sun');
+      }
+    }
+  });
+</script>

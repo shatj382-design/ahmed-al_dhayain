@@ -1,0 +1,40 @@
+{% extends "main.html" %}
+
+{% block content %}
+ <main class="dashboard-container">
+
+    <h2 class="section-title">لوحة التحكم</h2>
+
+    <div class="cards-container">
+
+      <!-- Doctors Count -->
+      <div class="info-card">
+        <div class="info-card-icon"><i class="fas fa-user-md"></i></div>
+        <div class="info-card-content">
+          <h3>عدد الأطباء</h3>
+          <p id="doctorCount">{{ doctor_count }}</p>
+        </div>
+      </div>
+
+      <!-- Clients Count -->
+      <div class="info-card">
+        <div class="info-card-icon"><i class="fas fa-users"></i></div>
+        <div class="info-card-content">
+          <h3>عدد العملاء</h3>
+          <p id="clientCount">{{ client_count }}</p>
+        </div>
+      </div>
+
+      <!-- Bookings Count -->
+      <div class="info-card">
+        <div class="info-card-icon"><i class="fas fa-calendar-check"></i></div>
+        <div class="info-card-content">
+          <h3>عدد الحجوزات</h3>
+          <p id="bookingCount">{{ booking_count }}</p>
+        </div>
+      </div>
+
+    </div>
+
+  </main>
+{% endblock  %}

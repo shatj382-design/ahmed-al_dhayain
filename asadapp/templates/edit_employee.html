@@ -1,0 +1,53 @@
+﻿{% extends "main.html" %}
+{% block title %}تعديل بيانات الموظف{% endblock %}
+{% block content %}
+<main class="dashboard-container">
+    <div class="form-card">
+        <div class="form-header">
+            <h2 class="form-title">تعديل بيانات الموظف</h2>
+        </div>
+
+        <form method="POST" action="">
+            {% csrf_token %}
+
+            <div class="form-grid">
+                <!-- Name Field -->
+                <div class="form-group">
+                    <label class="form-label">الاسم</label>
+                    {{ form.name }}
+                    {% if form.name.errors %}<span class="error-text">{{ form.name.errors.0 }}</span>{% endif %}
+                </div>
+
+                <!-- Phone Field -->
+                <div class="form-group">
+                    <label class="form-label">رقم الهاتف</label>
+                    {{ form.phone }}
+                    {% if form.phone.errors %}<span class="error-text">{{ form.phone.errors.0 }}</span>{% endif %}
+                </div>
+
+                <!-- Role Field -->
+                <div class="form-group">
+                    <label class="form-label">الوظيفة</label>
+                    {{ form.role }}
+                </div>
+
+                <!-- Salary -->
+                <div class="form-group">
+                    <label class="form-label">الراتب</label>
+                    {{ contract_form.salary }}
+                </div>
+
+                <!-- Start Date -->
+                <div class="form-group">
+                    <label class="form-label">تاريخ البداية</label>
+                    {{ contract_form.start_date }}
+                </div>
+            </div>
+
+            <div class="form-actions">
+                <button type="submit" class="btn-submit">تحديث البيانات</button>
+            </div>
+        </form>
+    </div>
+</main>
+{% endblock %}

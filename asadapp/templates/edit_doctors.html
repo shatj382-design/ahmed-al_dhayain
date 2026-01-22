@@ -1,0 +1,84 @@
+﻿{% extends "main.html" %}
+{% block title %}تعديل بيانات الطبيب{% endblock %}
+{% block content %}
+<main class="dashboard-container">
+    <div class="form-card">
+        <div class="form-header">
+            <h2 class="form-title">تعديل بيانات الطبيب</h2>
+        </div>
+
+        <form method="POST" action="" enctype="multipart/form-data">
+            {% csrf_token %}
+
+            {% if form.errors %}
+            <div class="alert alert-error"
+                style="background:#fee2e2; color:#dc2626; padding:15px; border-radius:8px; margin-bottom:20px;">
+                <strong>يوجد أخطاء في البيانات:</strong>
+                <ul style="margin:10px 0 0 20px;">
+                    {% for field, errors in form.errors.items %}
+                    {% for error in errors %}
+                    <li>{{ field }}: {{ error }}</li>
+                    {% endfor %}
+                    {% endfor %}
+                </ul>
+            </div>
+            {% endif %}
+
+            <div class="form-grid">
+                <!-- Name -->
+                <div class="form-group">
+                    <label class="form-label">اسم الطبيب</label>
+                    {{ form.name }}
+                    {% if form.name.errors %}<span class="error-text">{{ form.name.errors.0 }}</span>
+                    
+                    {% endif %}
+                </div>
+
+                <!-- Department -->
+                <div class="form-group">
+                    <label class="form-label">التخصص (القسم)</label>
+                    {{ form.department }}
+                </div>
+
+                <!-- Phone -->
+                <div class="form-group">
+                    <label class="form-label">رقم الهاتف</label>
+                    {{ form.phone }}
+                    {% if form.phone.errors %}<span class="error-text">{{ form.phone.errors.0 }}</span>{% endif %}
+                </div>
+
+                <!-- Image/Doc -->
+                <div class="form-group">
+                    <label class="form-label">الصورة</label>
+                    {{ form.doc }}
+                    {% if doctor.doc %}
+                    <p style="margin-top:5px; font-size:0.85rem; color:#64748b;">الملف الحالي: <a
+                            href="{{ doctor.doc.url }}" target="_blank">{{ doctor.doc.name }}</a></p>
+                    {% endif %}
+                </div>
+
+                <!-- Services (Full Width) -->
+                <div class="form-group form-full-width">
+                    <label class="form-label">الخدمات المقدمة</label>
+                    <div class="services-container">
+                        {% for service in services %}
+                        <div class="service-item">
+                            <input type="checkbox" id="service_{{ service.id }}" name="services"
+                                value="{{ service.id }}" {% if service in doctor.services.all %}checked{% endif %}>
+                            <label for="service_{{ service.id }}" style="cursor:pointer">{{ service.name }} ({{
+                                service.price }})</label>
+                        </div>
+                        {% empty %}
+                        <p style="color:#64748b; font-size:0.9rem;">لا توجد خدمات متاحة.</p>
+                        {% endfor %}
+                    </div>
+                </div>
+            </div>
+
+            <div class="form-actions">
+                <button type="submit" class="btn-submit">تحديث البيانات</button>
+            </div>
+        </form>
+    </div>
+</main>
+{% endblock %}
